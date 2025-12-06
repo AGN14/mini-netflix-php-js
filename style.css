@@ -1,0 +1,155 @@
+/* style.css */
+
+/* ------------------------------------------------------------------ */
+/* --- 1. STYLES GÉNÉRAUX ET EN-TÊTE --- */
+/* ------------------------------------------------------------------ */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #141414; 
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+header {
+    padding: 20px;
+    text-align: center;
+}
+h1 {
+    color: #e50914; /* Rouge Netflix */
+    margin-bottom: 20px;
+}
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* --- BARRE DE RECHERCHE --- */
+#search-bar {
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #333;
+    background-color: #333;
+    color: white;
+}
+
+/* --- BOUTONS DE FILTRE PAR CATÉGORIE --- */
+#category-filters button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+#category-filters button:hover {
+    background-color: #e50914;
+}
+
+/* ------------------------------------------------------------------ */
+/* --- 2. GRILLE ET CARTES DE FILMS (Posters) --- */
+/* ------------------------------------------------------------------ */
+
+/* GRILLE CONTENEUR */
+#movies-grid {
+    display: grid;
+    /* La grille permet à chaque colonne d'avoir une taille minimale de 250px, 
+       ajustée automatiquement (auto-fit) pour remplir l'espace. */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 20px;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* CARTE DE FILM (POSTER) */
+.movie-card {
+    /* Permet de positionner l'overlay (l'effet hover) par rapport à la carte */
+    position: relative; 
+    height: 400px; /* Taille fixe pour l'uniformité des posters */
+    overflow: hidden; 
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease; /* Pour un petit effet au survol */
+}
+
+/* Effet au survol de la carte entière */
+.movie-card:hover {
+    transform: scale(1.03); /* Zoom léger */
+    cursor: pointer;
+}
+
+/* IMAGE DU POSTER */
+.movie-poster img {
+    width: 100%;
+    height: 100%;
+    /* S'assure que l'image couvre l'espace sans être déformée */
+    object-fit: cover; 
+    transition: filter 0.3s;
+}
+
+/* L'effet hover sur l'image : assombrissement */
+.movie-card:hover .movie-poster img {
+    filter: brightness(30%); /* Assombrit l'image pour que le texte de l'overlay ressorte */
+}
+
+/* ------------------------------------------------------------------ */
+/* --- 3. OVERLAY D'INFORMATION (Effet Hover) --- */
+/* ------------------------------------------------------------------ */
+
+/* Cache l'overlay par défaut */
+.movie-info-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.7); /* Fond semi-transparent pour le texte */
+    color: white;
+    
+    /* Cache l'overlay par défaut */
+    opacity: 0;
+    transform: translateY(100%); /* Fait glisser l'overlay depuis le bas */
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    
+    /* Disposition du contenu à l'intérieur de l'overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Texte en bas */
+}
+
+/* Rendre visible l'overlay au survol */
+.movie-card:hover .movie-info-overlay {
+    opacity: 1;
+    transform: translateY(0); /* Fait apparaître l'overlay */
+}
+
+/* Styles pour les textes dans l'overlay */
+.movie-info-overlay h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #e50914; /* Rouge Netflix pour le titre */
+}
+.movie-info-overlay .category-tag {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #bbb;
+}
+.movie-info-overlay .rating {
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+.movie-info-overlay .description-short {
+    font-size: 0.85em;
+    color: #ddd;
+    /* Limite la description pour ne pas dépasser la carte */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
